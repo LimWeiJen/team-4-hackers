@@ -4,8 +4,11 @@
 
 // ==========================================
 // ARDUINO MEGA PIN CONFIGURATION
+// Wiring is shared with the "intake and locomotion" firmware.
+// Both sketches target the same Arduino Mega and the same harness.
 // ==========================================
 // --- L298N (Drive Motors) ---
+// Note: ENA/ENB must be on PWM-capable pins (Mega has PWM on 2-13, 44-46)
 #define L298N_ENA 5
 #define L298N_IN1 30
 #define L298N_IN2 32
@@ -16,27 +19,30 @@
 
 // --- MOSFET (Heavy Elevator Motor) ---
 #define MOSFET_EN   38
-#define MOSFET_PWM1 7  
-#define MOSFET_PWM2 8  
+#define MOSFET_PWM1 7  // Must be PWM
+#define MOSFET_PWM2 8  // Must be PWM
 
 // --- A4988 (Stepper Motor) ---
 #define A4988_STEP A0
 #define A4988_DIR  A1
 #define A4988_EN   A2
 
-// --- ENCODERS ---
+// --- ENCODERS (CRITICAL: 'A' Pins MUST be on Interrupts) ---
+// Mega Interrupt pins are: 2, 3, 18, 19, 20, 21
 #define ENC_L_A 18 // Interrupt 5
 #define ENC_L_B 22
+
 #define ENC_R_A 19 // Interrupt 4
 #define ENC_R_B 24
+
 #define ENC_H_A 20 // Interrupt 3
 #define ENC_H_B 26
 
-// --- PS2 RECEIVER PINS ---
-#define PS2_DAT 40 
-#define PS2_CMD 42 
-#define PS2_ATT 44 
-#define PS2_CLK 46 
+// --- PS2 RECEIVER PINS (this firmware only; reserved in the other) ---
+#define PS2_DAT 40
+#define PS2_CMD 42
+#define PS2_ATT 44
+#define PS2_CLK 46
 
 // --- Instantiations ---
 L298N_Motor  motorLeft(L298N_ENA, L298N_IN1, L298N_IN2);

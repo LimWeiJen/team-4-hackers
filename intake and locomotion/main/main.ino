@@ -3,6 +3,8 @@
 
 // ==========================================
 // ARDUINO MEGA PIN CONFIGURATION
+// Wiring is shared with the "ps2 controller" firmware.
+// Both sketches target the same Arduino Mega and the same harness.
 // ==========================================
 // --- L298N (Drive Motors) ---
 // Note: ENA/ENB must be on PWM-capable pins (Mega has PWM on 2-13, 44-46)
@@ -34,6 +36,10 @@
 
 #define ENC_H_A 20 // Interrupt 3
 #define ENC_H_B 26
+
+// --- RESERVED FOR PS2 RECEIVER (used by the "ps2 controller" firmware) ---
+// Do NOT reassign pins 40, 42, 44, 46 in this sketch so the harness stays
+// compatible with the PS2 build: DAT=40, CMD=42, ATT=44, CLK=46.
 
 // --- Instantiations ---
 L298N_Motor  motorLeft(L298N_ENA, L298N_IN1, L298N_IN2);
